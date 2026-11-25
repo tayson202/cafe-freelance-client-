@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  --color-espresso-base: #1a120d;
+  --color-espresso-deep: #140d08;
+  --color-dark-roast: #231914;
+  --color-velvet-roast: #2d211a;
+  --color-surface-high: #312822;
+  --color-surface-highest: #3d332d;
+
+  --color-amber-gold: #c59b63;
+  --color-amber-light: #ecbf84;
+  --color-burnished-gold: #d4af37;
+  --color-cognac: #8c5638;
+  --color-cognac-light: #fdb792;
+
+  --color-steamed-milk: #f9f6f0;
+  --color-crema: #e8dfd3;
+  --color-crema-muted: #d2c4b5;
+  --color-outline-sand: #9b8f81;
+  --color-outline-dark: #4f453a;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: #1a120d;
+  color: #f0dfd6;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #1a120d;
+  color: #f0dfd6;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom editorial selection */
+::selection {
+  background-color: rgba(197, 155, 99, 0.35);
+  color: #f9f6f0;
+}
+
+/* Custom minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #140d08;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 155, 99, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c59b63;
+}
+
+/* Persistent Filmic Grain Overlay (DESIGN.md spec: opacity 0.035, pointer-events none) */
+.filmic-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Editorial typography utilities */
+.font-editorial {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.label-caps {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hairline-gold {
+  border-color: rgba(197, 155, 99, 0.2);
+}
+
+.hairline-gold-strong {
+  border-color: rgba(197, 155, 99, 0.38);
+}
+
+.amber-glow {
+  box-shadow: 0 0 28px rgba(197, 155, 99, 0.16);
+}
+
+/* Editorial Drop Cap */
+.drop-cap::first-letter {
+  font-family: var(--font-playfair), Georgia, serif;
+  float: left;
+  font-size: 3.75rem;
+  line-height: 0.82;
+  padding-right: 0.65rem;
+  padding-top: 0.25rem;
+  color: #ecbf84;
+  font-weight: 400;
+}
+
+/* Slow Ambient Marquee for Telemetry Strip */
+@keyframes atelier-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-atelier-marquee {
+  display: flex;
+  width: max-content;
+  animation: atelier-marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-atelier-marquee {
+    animation: none;
+  }
+}
