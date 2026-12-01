@@ -255,7 +255,7 @@ export default function MethodologySection() {
               <span className="font-editorial italic text-[#e8dfd3]/85">
                 &ldquo;{currentStep.quote}&rdquo;
               </span>
-              <span className="label-caps text-[#c59b63]">Atelier Calibration Lab</span>
+              <span className="label-caps text-[#c59b63]">NOIR Calibration Lab</span>
             </div>
           </div>
         </div>

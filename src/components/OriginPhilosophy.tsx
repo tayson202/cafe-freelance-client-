@@ -177,14 +177,14 @@ export default function OriginPhilosophy() {
             <h3 className="story-stagger font-editorial text-3xl md:text-4xl leading-[1.2] text-[#f9f6f0]">
               Crafted at the Intersection of{" "}
               <span className="italic text-[#ecbf84]">Botanical Artistry</span> and
-              Parisian Architecture.
+              Architectural Calm.
             </h3>
 
             <div className="story-stagger mt-7 space-y-5 text-base font-light leading-[1.85] text-[#e8dfd3]/88">
               <p className="drop-cap">
-                Born inside a seventeenth-century limestone courtyard in Le Marais, Atelier
-                Noir &amp; Crème reimagines the traditional café as a contemplative temple
-                of sensory refinement. In an era of automated speed, we preserve unhurried
+                Born inside a serene travertine courtyard in Fifth Settlement, New Cairo,
+                NOIR CAFÉ reimagines the neighborhood café as a contemplative temple of
+                sensory refinement. In an era of automated speed, we preserve unhurried
                 ritual.
               </p>
               <p>

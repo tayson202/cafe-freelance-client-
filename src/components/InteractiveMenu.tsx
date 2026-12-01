@@ -11,6 +11,7 @@ import {
   MenuItem,
 } from "@/data/cafeData";
 import { prefersReducedMotion, registerGsapPlugins } from "@/lib/gsap";
+import ModalPortal from "@/components/ui/ModalPortal";
 
 interface InteractiveMenuProps {
   onAddToTray: (item: MenuItem) => void;
@@ -106,7 +107,7 @@ export default function InteractiveMenu({
             </h2>
             <p className="menu-header-stagger text-sm md:text-base font-light text-[#d2c4b5]/80 mt-4 max-w-md">
               Curated single-origin extractions, cold-drip reserves, and artisanal
-              Parisian patisserie pairings.
+              patisserie pairings crafted daily in New Cairo.
             </p>
           </div>
 
@@ -125,11 +126,10 @@ export default function InteractiveMenu({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedCategory(category)}
-                  className={`relative px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase border transition-colors cursor-pointer ${
-                    isSelected
-                      ? "text-[#1a120d] border-[#c59b63]"
-                      : "text-[#d2c4b5]/80 border-[#c59b63]/20 bg-[#231914]/60 hover:border-[#c59b63]/55 hover:text-[#f9f6f0]"
-                  }`}
+                  className={`relative px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase border transition-colors cursor-pointer ${isSelected
+                    ? "text-[#1a120d] border-[#c59b63]"
+                    : "text-[#d2c4b5]/80 border-[#c59b63]/20 bg-[#231914]/60 hover:border-[#c59b63]/55 hover:text-[#f9f6f0]"
+                    }`}
                 >
                   {isSelected && (
                     <motion.span
@@ -226,11 +226,10 @@ export default function InteractiveMenu({
                       <button
                         type="button"
                         onClick={() => handleQuickAdd(item)}
-                        className={`inline-flex items-center gap-1 px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase border transition-all duration-300 cursor-pointer ${
-                          isAdded
-                            ? "bg-[#c59b63] border-[#c59b63] text-[#1a120d]"
-                            : "border-[#c59b63]/35 text-[#f9f6f0] hover:border-[#c59b63] hover:bg-[#c59b63]/10"
-                        }`}
+                        className={`inline-flex items-center gap-1 px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase border transition-all duration-300 cursor-pointer ${isAdded
+                          ? "bg-[#c59b63] border-[#c59b63] text-[#1a120d]"
+                          : "border-[#c59b63]/35 text-[#f9f6f0] hover:border-[#c59b63] hover:bg-[#c59b63]/10"
+                          }`}
                       >
                         {isAdded ? (
                           <>
@@ -265,7 +264,7 @@ export default function InteractiveMenu({
               </h3>
               <p className="text-xs md:text-sm text-[#d2c4b5]/80 font-light mt-1">
                 A 90-minute guided progression across five rare micro-lots, bespoke cold
-                infusions, and patisserie pairings at the copper bar (€68 per guest).
+                infusions, and patisserie pairings at the copper bar (EGP 1,450 per guest).
               </p>
             </div>
           </div>
@@ -281,150 +280,156 @@ export default function InteractiveMenu({
       </div>
 
       {/* Tasting Dossier Modal */}
-      <AnimatePresence>
-        {activeItem && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#140d08]/90 backdrop-blur-xl flex items-center justify-center p-4 md:p-6"
-            onClick={() => setActiveItem(null)}
-          >
+      <ModalPortal
+        isOpen={Boolean(activeItem)}
+        onClose={() => setActiveItem(null)}
+        ariaLabel={activeItem ? `${activeItem.name} Tasting Dossier` : "Tasting Dossier"}
+      >
+        <AnimatePresence>
+          {activeItem && (
             <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 24, scale: 0.97 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl bg-[#1a120d] border border-[#c59b63]/35 grid grid-cols-1 md:grid-cols-12 overflow-hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[99999] bg-[#140d08]/90 backdrop-blur-xl flex items-center justify-center p-4 md:p-6"
+              onClick={() => setActiveItem(null)}
             >
-              <div className="md:col-span-5 relative min-h-[260px] md:min-h-full bg-[#140d08]">
-                <Image
-                  src={activeItem.image}
-                  alt={activeItem.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 350px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1a120d] via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#1a120d]/40" />
-              </div>
+              <motion.div
+                initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 24, scale: 0.97 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-[#1a120d] border border-[#c59b63]/35 grid grid-cols-1 md:grid-cols-12"
+              >
+                <div className="md:col-span-5 relative min-h-[260px] md:min-h-full bg-[#140d08]">
+                  <Image
+                    src={activeItem.image}
+                    alt={activeItem.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 350px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1a120d] via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#1a120d]/40" />
+                </div>
 
-              <div className="md:col-span-7 p-6 md:p-8 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <span className="label-caps text-[#c59b63]">
-                        {activeItem.category}
-                      </span>
-                      <h3 className="font-editorial text-2xl md:text-3xl text-[#f9f6f0] mt-1.5">
-                        {activeItem.name}
-                      </h3>
+                <div className="md:col-span-7 p-6 md:p-8 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <span className="label-caps text-[#c59b63]">
+                          {activeItem.category}
+                        </span>
+                        <h3 className="font-editorial text-2xl md:text-3xl text-[#f9f6f0] mt-1.5">
+                          {activeItem.name}
+                        </h3>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setActiveItem(null)}
+                        aria-label="Close tasting dossier"
+                        className="p-1.5 text-[#d2c4b5] hover:text-[#f9f6f0] cursor-pointer"
+                      >
+                        <X className="w-5 h-5" />
+                      </button>
                     </div>
+
+                    <p className="mt-4 text-sm font-light leading-relaxed text-[#e8dfd3]/88">
+                      {activeItem.extendedStory}
+                    </p>
+
+                    {/* Origin & Calibration Table */}
+                    <div className="mt-6 grid grid-cols-2 gap-3 border-y border-[#c59b63]/20 py-4 text-xs">
+                      <div>
+                        <span className="block text-[9px] tracking-[0.18em] uppercase text-[#9b8f81]">
+                          Terroir Origin
+                        </span>
+                        <span className="text-[#f9f6f0] mt-0.5 block">
+                          {activeItem.origin}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-[9px] tracking-[0.18em] uppercase text-[#9b8f81]">
+                          Roast Profile
+                        </span>
+                        <span className="text-[#f9f6f0] mt-0.5 block">
+                          {activeItem.roastProfile}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-[9px] tracking-[0.18em] uppercase text-[#9b8f81]">
+                          Method
+                        </span>
+                        <span className="text-[#f9f6f0] mt-0.5 block">
+                          {activeItem.extractionMethod}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-[9px] tracking-[0.18em] uppercase text-[#9b8f81]">
+                          Cupping Score
+                        </span>
+                        <span className="text-[#ecbf84] mt-0.5 block font-medium">
+                          {activeItem.metrics.score}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Calibration Strip */}
+                    <div className="mt-4 grid grid-cols-3 gap-2 text-center bg-[#231914] border border-[#c59b63]/15 p-3">
+                      <div>
+                        <div className="text-[9px] tracking-[0.16em] uppercase text-[#9b8f81]">
+                          Dose
+                        </div>
+                        <div className="text-xs text-[#f9f6f0] mt-0.5">
+                          {activeItem.metrics.dose}
+                        </div>
+                      </div>
+                      <div className="border-x border-[#c59b63]/15">
+                        <div className="text-[9px] tracking-[0.16em] uppercase text-[#9b8f81]">
+                          Yield
+                        </div>
+                        <div className="text-xs text-[#f9f6f0] mt-0.5">
+                          {activeItem.metrics.yield}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-[9px] tracking-[0.16em] uppercase text-[#9b8f81]">
+                          Temp
+                        </div>
+                        <div className="text-xs text-[#ecbf84] mt-0.5">
+                          {activeItem.metrics.temp}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 pt-4 flex items-center justify-between gap-4">
+                    <div>
+                      <span className="block text-[9px] tracking-[0.18em] uppercase text-[#9b8f81]">
+                        Salon Tariff
+                      </span>
+                      <span className="font-editorial text-2xl text-[#ecbf84]">
+                        {activeItem.priceFormatted}
+                      </span>
+                    </div>
+
                     <button
                       type="button"
-                      onClick={() => setActiveItem(null)}
-                      aria-label="Close tasting dossier"
-                      className="p-1.5 text-[#d2c4b5] hover:text-[#f9f6f0] cursor-pointer"
+                      onClick={() => {
+                        handleQuickAdd(activeItem);
+                        setActiveItem(null);
+                      }}
+                      className="px-6 py-3 bg-[#c59b63] hover:bg-[#d4af37] text-[#1a120d] label-caps font-semibold transition-colors cursor-pointer"
                     >
-                      <X className="w-5 h-5" />
+                      Add To Tasting Tray
                     </button>
                   </div>
-
-                  <p className="mt-4 text-sm font-light leading-relaxed text-[#e8dfd3]/88">
-                    {activeItem.extendedStory}
-                  </p>
-
-                  {/* Origin & Calibration Table */}
-                  <div className="mt-6 grid grid-cols-2 gap-3 border-y border-[#c59b63]/20 py-4 text-xs">
-                    <div>
-                      <span className="block text-[9px] tracking-[0.18em] uppercase text-[#9b8f81]">
-                        Terroir Origin
-                      </span>
-                      <span className="text-[#f9f6f0] mt-0.5 block">
-                        {activeItem.origin}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-[9px] tracking-[0.18em] uppercase text-[#9b8f81]">
-                        Roast Profile
-                      </span>
-                      <span className="text-[#f9f6f0] mt-0.5 block">
-                        {activeItem.roastProfile}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-[9px] tracking-[0.18em] uppercase text-[#9b8f81]">
-                        Method
-                      </span>
-                      <span className="text-[#f9f6f0] mt-0.5 block">
-                        {activeItem.extractionMethod}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-[9px] tracking-[0.18em] uppercase text-[#9b8f81]">
-                        Cupping Score
-                      </span>
-                      <span className="text-[#ecbf84] mt-0.5 block font-medium">
-                        {activeItem.metrics.score}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Calibration Strip */}
-                  <div className="mt-4 grid grid-cols-3 gap-2 text-center bg-[#231914] border border-[#c59b63]/15 p-3">
-                    <div>
-                      <div className="text-[9px] tracking-[0.16em] uppercase text-[#9b8f81]">
-                        Dose
-                      </div>
-                      <div className="text-xs text-[#f9f6f0] mt-0.5">
-                        {activeItem.metrics.dose}
-                      </div>
-                    </div>
-                    <div className="border-x border-[#c59b63]/15">
-                      <div className="text-[9px] tracking-[0.16em] uppercase text-[#9b8f81]">
-                        Yield
-                      </div>
-                      <div className="text-xs text-[#f9f6f0] mt-0.5">
-                        {activeItem.metrics.yield}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-[9px] tracking-[0.16em] uppercase text-[#9b8f81]">
-                        Temp
-                      </div>
-                      <div className="text-xs text-[#ecbf84] mt-0.5">
-                        {activeItem.metrics.temp}
-                      </div>
-                    </div>
-                  </div>
                 </div>
-
-                <div className="mt-6 pt-4 flex items-center justify-between gap-4">
-                  <div>
-                    <span className="block text-[9px] tracking-[0.18em] uppercase text-[#9b8f81]">
-                      Salon Tariff
-                    </span>
-                    <span className="font-editorial text-2xl text-[#ecbf84]">
-                      {activeItem.priceFormatted}
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      handleQuickAdd(activeItem);
-                      setActiveItem(null);
-                    }}
-                    className="px-6 py-3 bg-[#c59b63] hover:bg-[#d4af37] text-[#1a120d] label-caps font-semibold transition-colors cursor-pointer"
-                  >
-                    Add To Tasting Tray
-                  </button>
-                </div>
-              </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </ModalPortal>
     </section>
   );
 }

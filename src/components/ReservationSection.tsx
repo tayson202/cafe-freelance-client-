@@ -26,6 +26,8 @@ export default function ReservationSection({
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [sommelierBriefing, setSommelierBriefing] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
@@ -60,10 +62,47 @@ export default function ReservationSection({
     return () => ctx.revert();
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const code = `ANC-${Math.floor(1000 + Math.random() * 9000)}`;
-    setSubmittedRef(code);
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const response = await fetch("/api/reservations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          guests,
+          experience,
+          date,
+          timeSlot,
+          fullName,
+          email,
+          notes,
+          sommelierBriefing,
+        }),
+      });
+
+      const payload: {
+        success: boolean;
+        data?: { referenceId?: string };
+        error?: string;
+      } = await response.json();
+
+      if (!response.ok || !payload.success || !payload.data?.referenceId) {
+        setSubmitError(
+          payload.error || "Unable to complete reservation. Please review your details."
+        );
+        return;
+      }
+
+      setSubmittedRef(payload.data.referenceId);
+    } catch {
+      setSubmitError("Network interruption. Please try again momentarily.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const copyValue = async (label: string, value: string) => {
@@ -129,7 +168,7 @@ export default function ReservationSection({
                 <p className="max-w-md mx-auto text-sm font-light text-[#e8dfd3]/85 leading-relaxed">
                   Your request for <strong>{guests}</strong> &mdash;{" "}
                   <strong>{experience}</strong> on <strong>{date}</strong> (
-                  {timeSlot}) has been registered with our Le Marais concierge.
+                  {timeSlot}) has been registered with our New Cairo concierge.
                 </p>
                 <div className="pt-4">
                   <button
@@ -252,7 +291,7 @@ export default function ReservationSection({
                       id="res-email"
                       type="email"
                       required
-                      placeholder="camille@atelier.fr"
+                      placeholder="layla@noircafe.eg"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full px-4 py-3 bg-[#2d211a] border border-[#e8dfd3]/20 focus:border-[#c59b63] focus:outline-none text-sm text-[#f9f6f0] placeholder:text-[#f4efe6]/35 transition-colors"
@@ -300,11 +339,23 @@ export default function ReservationSection({
                   </span>
                 </button>
 
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="px-4 py-3 border border-[#ffb4ab]/45 bg-[#690005]/30 text-xs text-[#ffb4ab]"
+                  >
+                    {submitError}
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full py-4 bg-[#c59b63] hover:bg-[#d4af37] text-[#1a120d] label-caps font-semibold flex items-center justify-center gap-3 transition-all duration-300 amber-glow cursor-pointer"
+                  disabled={submitting}
+                  className="w-full py-4 bg-[#c59b63] hover:bg-[#d4af37] disabled:opacity-60 disabled:cursor-not-allowed text-[#1a120d] label-caps font-semibold flex items-center justify-center gap-3 transition-all duration-300 amber-glow cursor-pointer"
                 >
-                  <span>Request Private Table</span>
+                  <span>
+                    {submitting ? "Confirming With Concierge..." : "Request Private Table"}
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -321,32 +372,32 @@ export default function ReservationSection({
               <div>
                 <div className="flex items-center gap-2 label-caps text-[#c59b63] mb-3">
                   <MapPin className="w-3.5 h-3.5" />
-                  <span>The Parisian Sanctuary</span>
+                  <span>The New Cairo Sanctuary</span>
                 </div>
 
                 <h3 className="font-editorial text-2xl md:text-3xl text-[#f9f6f0]">
-                  842 Rue de l&apos;Élite
+                  The Drive by Waterway
                 </h3>
                 <p className="text-sm text-[#d2c4b5]/85 mt-1">
-                  Cour des Miracles &bull; 75001 Le Marais, Paris
+                  Waterway Two &bull; 5th Settlement, New Cairo, Egypt
                 </p>
 
                 {/* Hours Grid */}
                 <div className="mt-6 pt-6 border-t border-[#c59b63]/20 grid grid-cols-2 gap-4 text-xs">
                   <div>
                     <div className="text-[10px] tracking-[0.18em] uppercase text-[#9b8f81]">
-                      Tuesday — Friday
+                      Sunday — Wednesday
                     </div>
                     <div className="text-[#f9f6f0] mt-1 font-medium">
-                      09:00 AM — 09:00 PM
+                      09:00 AM — 11:00 PM
                     </div>
                   </div>
                   <div>
                     <div className="text-[10px] tracking-[0.18em] uppercase text-[#9b8f81]">
-                      Saturday — Sunday
+                      Thursday — Saturday
                     </div>
                     <div className="text-[#f9f6f0] mt-1 font-medium">
-                      10:00 AM — 10:30 PM
+                      09:00 AM — 12:30 AM
                     </div>
                   </div>
                 </div>
@@ -355,7 +406,7 @@ export default function ReservationSection({
                 <div className="mt-6 pt-5 border-t border-[#c59b63]/20 flex flex-wrap gap-3">
                   <button
                     type="button"
-                    onClick={() => copyValue("phone", "+33 1 42 68 55 00")}
+                    onClick={() => copyValue("phone", "+20 2 2618 4400")}
                     className="inline-flex items-center gap-2 px-3.5 py-2 border border-[#c59b63]/25 bg-[#1a120d] hover:border-[#c59b63] text-xs text-[#e8dfd3] transition-colors cursor-pointer"
                   >
                     {copiedField === "phone" ? (
@@ -363,12 +414,12 @@ export default function ReservationSection({
                     ) : (
                       <Phone className="w-3.5 h-3.5 text-[#c59b63]" />
                     )}
-                    <span>+33 1 42 68 55 00</span>
+                    <span>+20 2 2618 4400</span>
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => copyValue("email", "concierge@ateliernoir.paris")}
+                    onClick={() => copyValue("email", "concierge@noircafe.eg")}
                     className="inline-flex items-center gap-2 px-3.5 py-2 border border-[#c59b63]/25 bg-[#1a120d] hover:border-[#c59b63] text-xs text-[#e8dfd3] transition-colors cursor-pointer"
                   >
                     {copiedField === "email" ? (
@@ -379,29 +430,29 @@ export default function ReservationSection({
                     <span>
                       {copiedField === "email"
                         ? "Copied Address"
-                        : "concierge@ateliernoir.paris"}
+                        : "concierge@noircafe.eg"}
                     </span>
                     <Copy className="w-3 h-3 text-[#9b8f81]" />
                   </button>
                 </div>
               </div>
 
-              {/* Stylized Architectural Le Marais Map */}
+              {/* Stylized Architectural New Cairo Map */}
               <div className="mt-6 relative h-52 w-full overflow-hidden border border-[#c59b63]/25 bg-[#1a120d]">
                 <svg
                   viewBox="0 0 420 210"
                   className="w-full h-full"
-                  aria-label="Stylized map of Atelier Noir & Crème in Le Marais, Paris"
+                  aria-label="Stylized map of NOIR CAFÉ in 5th Settlement, New Cairo"
                 >
                   <rect width="420" height="210" fill="#18110c" />
-                  {/* Seine Curve */}
+                  {/* Mohamed Naguib / Ring Axis Curve */}
                   <path
                     d="M -10 185 Q 140 165, 250 182 T 435 168"
                     fill="none"
                     stroke="rgba(197,155,99,0.22)"
                     strokeWidth="18"
                   />
-                  {/* Parisian Grid Streets */}
+                  {/* New Cairo District Grid Streets */}
                   <g stroke="rgba(197,155,99,0.16)" strokeWidth="1">
                     <line x1="0" y1="52" x2="420" y2="38" />
                     <line x1="0" y1="104" x2="420" y2="96" />
@@ -411,7 +462,7 @@ export default function ReservationSection({
                     <line x1="256" y1="0" x2="270" y2="210" />
                     <line x1="342" y1="0" x2="328" y2="210" />
                   </g>
-                  {/* Courtyard Circle */}
+                  {/* Waterway Courtyard Circle */}
                   <circle
                     cx="210"
                     cy="98"
@@ -428,14 +479,14 @@ export default function ReservationSection({
                     fontSize="8"
                     letterSpacing="2"
                   >
-                    LE MARAIS &bull; 1ER ARRONDISSEMENT
+                    5TH SETTLEMENT &bull; NEW CAIRO
                   </text>
                 </svg>
 
                 {/* Animated Pin */}
                 <div className="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
                   <span className="px-2.5 py-1 bg-[#140d08]/95 border border-[#c59b63] text-[9px] tracking-[0.18em] uppercase text-[#ecbf84] mb-1.5">
-                    Atelier Noir
+                    NOIR CAFÉ
                   </span>
                   <span className="relative flex h-4 w-4">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ecbf84] opacity-50" />

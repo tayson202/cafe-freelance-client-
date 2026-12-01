@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Play, X, Sparkles, Volume2 } from "lucide-react";
 import { registerGsapPlugins, prefersReducedMotion } from "@/lib/gsap";
+import ModalPortal from "@/components/ui/ModalPortal";
 
 const FILM_CHAPTERS = [
   {
@@ -213,7 +214,7 @@ export default function HeroSection() {
             <div className="hero-eyebrow inline-flex items-center gap-3 mb-6">
               <span className="w-8 h-[1px] bg-[#c59b63]" />
               <span className="label-caps text-[#ecbf84]">
-                Atelier Parisien &bull; Millésime 2026
+                New Cairo Flagship &bull; Millésime 2026
               </span>
             </div>
 
@@ -344,107 +345,113 @@ export default function HeroSection() {
           </button>
 
           <div className="flex items-center gap-6 text-[10px] tracking-[0.2em] uppercase text-[#9b8f81]">
-            <span>48°51&apos;N &bull; 02°21&apos;E</span>
+            <span>30°01&apos;N &bull; 31°29&apos;E</span>
             <span className="hidden sm:inline text-[#c59b63]/50">|</span>
-            <span className="hidden sm:inline text-[#d2c4b5]">Elixir #042</span>
+            <span className="hidden sm:inline text-[#d2c4b5]">New Cairo Flagship</span>
           </div>
         </div>
       </div>
 
-      {/* Interactive Atelier Sensory Film Preview Modal */}
-      <AnimatePresence>
-        {filmOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#140d08]/92 backdrop-blur-xl flex items-center justify-center p-4 md:p-8"
-            onClick={() => setFilmOpen(false)}
-          >
+      {/* Interactive NOIR CAFÉ Sensory Film Preview Modal */}
+      <ModalPortal
+        isOpen={filmOpen}
+        onClose={() => setFilmOpen(false)}
+        ariaLabel="NOIR CAFÉ Sensory Film Storyboard"
+      >
+        <AnimatePresence>
+          {filmOpen && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 16 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl bg-[#1a120d] border border-[#c59b63]/35 overflow-hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[99999] bg-[#140d08]/92 backdrop-blur-xl flex items-center justify-center p-4 md:p-8"
+              onClick={() => setFilmOpen(false)}
             >
-              <div className="flex items-center justify-between px-6 py-4 border-b border-[#c59b63]/20">
-                <div className="flex items-center gap-3">
-                  <Volume2 className="w-4 h-4 text-[#ecbf84]" />
-                  <span className="label-caps text-[#ecbf84]">
-                    Atelier Noir &amp; Crème — Sensory Film Storyboard
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setFilmOpen(false)}
-                  aria-label="Close film preview"
-                  className="p-1.5 text-[#d2c4b5] hover:text-[#f9f6f0] cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              <div className="relative aspect-video bg-[#140d08] overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeReel}
-                    initial={{ opacity: 0, scale: 1.06 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.8 }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={FILM_CHAPTERS[activeReel].image}
-                      alt={FILM_CHAPTERS[activeReel].title}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 900px"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#140d08] via-[#140d08]/25 to-transparent" />
-                  </motion.div>
-                </AnimatePresence>
-
-                <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                  <div className="label-caps text-[#ecbf84] mb-2">
-                    {FILM_CHAPTERS[activeReel].code}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 16 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-4xl bg-[#1a120d] border border-[#c59b63]/35 overflow-hidden"
+              >
+                <div className="flex items-center justify-between px-6 py-4 border-b border-[#c59b63]/20">
+                  <div className="flex items-center gap-3">
+                    <Volume2 className="w-4 h-4 text-[#ecbf84]" />
+                    <span className="label-caps text-[#ecbf84]">
+                      NOIR CAFÉ — Sensory Film Storyboard
+                    </span>
                   </div>
-                  <h3 className="font-editorial text-2xl md:text-3xl text-[#f9f6f0]">
-                    {FILM_CHAPTERS[activeReel].title}
-                  </h3>
-                  <p className="text-sm text-[#e8dfd3]/85 max-w-xl mt-2">
-                    {FILM_CHAPTERS[activeReel].caption}
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 border-t border-[#c59b63]/20 bg-[#231914]">
-                {FILM_CHAPTERS.map((reel, idx) => (
                   <button
-                    key={reel.code}
                     type="button"
-                    onClick={() => setActiveReel(idx)}
-                    className={`p-4 text-left border-r last:border-r-0 border-[#c59b63]/15 transition-colors cursor-pointer ${
-                      activeReel === idx
-                        ? "bg-[#2d211a] text-[#ecbf84]"
-                        : "text-[#d2c4b5]/70 hover:text-[#f9f6f0]"
-                    }`}
+                    onClick={() => setFilmOpen(false)}
+                    aria-label="Close film preview"
+                    className="p-1.5 text-[#d2c4b5] hover:text-[#f9f6f0] cursor-pointer"
                   >
-                    <div className="text-[10px] tracking-[0.2em] uppercase">
-                      {reel.code}
-                    </div>
-                    <div className="text-xs font-medium mt-1 truncate">
-                      {reel.title}
-                    </div>
+                    <X className="w-5 h-5" />
                   </button>
-                ))}
-              </div>
+                </div>
+
+                <div className="relative aspect-video bg-[#140d08] overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeReel}
+                      initial={{ opacity: 0, scale: 1.06 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.8 }}
+                      className="absolute inset-0"
+                    >
+                      <Image
+                        src={FILM_CHAPTERS[activeReel].image}
+                        alt={FILM_CHAPTERS[activeReel].title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 900px"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#140d08] via-[#140d08]/25 to-transparent" />
+                    </motion.div>
+                  </AnimatePresence>
+
+                  <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                    <div className="label-caps text-[#ecbf84] mb-2">
+                      {FILM_CHAPTERS[activeReel].code}
+                    </div>
+                    <h3 className="font-editorial text-2xl md:text-3xl text-[#f9f6f0]">
+                      {FILM_CHAPTERS[activeReel].title}
+                    </h3>
+                    <p className="text-sm text-[#e8dfd3]/85 max-w-xl mt-2">
+                      {FILM_CHAPTERS[activeReel].caption}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 border-t border-[#c59b63]/20 bg-[#231914]">
+                  {FILM_CHAPTERS.map((reel, idx) => (
+                    <button
+                      key={reel.code}
+                      type="button"
+                      onClick={() => setActiveReel(idx)}
+                      className={`p-4 text-left border-r last:border-r-0 border-[#c59b63]/15 transition-colors cursor-pointer ${
+                        activeReel === idx
+                          ? "bg-[#2d211a] text-[#ecbf84]"
+                          : "text-[#d2c4b5]/70 hover:text-[#f9f6f0]"
+                      }`}
+                    >
+                      <div className="text-[10px] tracking-[0.2em] uppercase">
+                        {reel.code}
+                      </div>
+                      <div className="text-xs font-medium mt-1 truncate">
+                        {reel.title}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </ModalPortal>
     </section>
   );
 }

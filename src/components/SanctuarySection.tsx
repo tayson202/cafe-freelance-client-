@@ -130,7 +130,7 @@ export default function SanctuarySection() {
           <Image
             ref={imageRef}
             src="/images/sanctuary-interior.jpg"
-            alt="Interior architecture of Atelier Noir & Crème featuring charred timber, travertine tables, and copper extraction bar"
+            alt="Interior architecture of NOIR CAFÉ New Cairo featuring charred timber, travertine tables, and copper extraction bar"
             fill
             sizes="100vw"
             className={`object-cover will-change-transform transition-all duration-1000 ${

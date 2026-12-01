@@ -33,6 +33,7 @@ html {
   color: #f0dfd6;
   scroll-behavior: smooth;
   overflow-x: clip;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -42,6 +43,26 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Global accessible focus ring in Atelier Amber Gold */
+*:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #c59b63;
+}
+
+/* Prevent browser autofill from breaking dark espresso inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: #f9f6f0 !important;
+  box-shadow: 0 0 0 1000px #2d211a inset !important;
+  transition: background-color 50000s ease-in-out 0s;
 }
 
 /* Custom editorial selection */
@@ -134,5 +155,24 @@ body {
   }
   .animate-atelier-marquee {
     animation: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
+  header,
+  nav,
+  footer,
+  button,
+  .filmic-grain {
+    display: none !important;
   }
 }

@@ -84,7 +84,7 @@ export const TELEMETRY_ITEMS = [
   "ETHIOPIAN GUJI RESERVE ON POUR",
   "93.4°C THERMAL PRECISION",
   "18.5G DOSE · 42G YIELD · 29S",
-  "842 RUE DE L'ÉLITE · LE MARAIS, PARIS",
+  "WATERWAY TWO · 5TH SETTLEMENT, NEW CAIRO",
 ];
 
 export const MENU_CATEGORIES: MenuCategory[] = [
@@ -101,12 +101,12 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Smoked Caramel & Geisha Latte",
     category: "ESPRESSO ALCHEMY",
     badge: "SIGNATURE",
-    price: 18,
-    priceFormatted: "€18.00",
+    price: 420,
+    priceFormatted: "EGP 420",
     description:
       "Velvet oat emulsion layered over Panama Boquete Geisha espresso, finished with smoked fleur de sel caramel shard.",
     extendedStory:
-      "Pulled at a gentle 6.5-bar declining profile to preserve delicate bergamot florals, then folded into micro-textured toasted oat milk infused with cold-smoked Normandy caramel.",
+      "Pulled at a gentle 6.5-bar declining profile to preserve delicate bergamot florals, then folded into micro-textured toasted oat milk infused with cold-smoked sea salt caramel.",
     image: "/images/menu-latte.jpg",
     origin: "Boquete, Panama · 1,950m",
     roastProfile: "Nordic Light-Medium",
@@ -124,8 +124,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Kyoto Slow Drip Noir Reserve",
     category: "RESERVE ELIXIRS",
     badge: "RESERVE LOT",
-    price: 24,
-    priceFormatted: "€24.00",
+    price: 540,
+    priceFormatted: "EGP 540",
     description:
       "Sixteen-hour borosilicate ice extraction of anaerobically fermented Ethiopian Guji beans, bottled in dark crystal.",
     extendedStory:
@@ -147,12 +147,12 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Tonka & Saffron Crème Tart",
     category: "PAIRING PASTRIES",
     badge: "PASTRY ARTISTRY",
-    price: 16,
-    priceFormatted: "€16.00",
+    price: 380,
+    priceFormatted: "EGP 380",
     description:
       "Valrhona dark cacao sablé filled with roasted tonka bean ganache, Kashmiri saffron custard, and 24k gold leaf.",
     extendedStory:
-      "Crafted each morning at 05:30 in our Parisian pastry vault. Designed specifically to mirror the bitter-sweet polyphenols of high-altitude washed Arabica.",
+      "Crafted each morning at 05:30 in our New Cairo pastry vault. Designed specifically to mirror the bitter-sweet polyphenols of high-altitude washed Arabica.",
     image: "/images/menu-tart.jpg",
     origin: "Madagascar & Kashmir",
     roastProfile: "70% Guanaja Cacao",
@@ -170,14 +170,14 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Cardamom Truffle Affogato",
     category: "ESPRESSO ALCHEMY",
     badge: "EVENING RITUAL",
-    price: 21,
-    priceFormatted: "€21.00",
+    price: 490,
+    priceFormatted: "EGP 490",
     description:
-      "Artisanal green-cardamom ivory gelato drowned tableside in single-origin ristretto and shaved Périgord black truffle.",
+      "Artisanal green-cardamom ivory gelato drowned tableside in single-origin ristretto and shaved black truffle.",
     extendedStory:
       "A sensory collision of warm and cold: our syrupy 1:1.4 ristretto melts hand-churned Madagascar vanilla & cardamom cream while releasing earthy truffle aromatics.",
     image: "/images/menu-affogato.jpg",
-    origin: "Yirgacheffe & Périgord",
+    origin: "Yirgacheffe & Perigord",
     roastProfile: "Medium-Dark Velvet",
     extractionMethod: "Double Ristretto · 9 Bar",
     tastingNotes: ["Green Cardamom", "Black Truffle", "Molten Sugar"],
@@ -193,8 +193,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Hacienda Esmeralda V60",
     category: "SINGLE ORIGIN POUR-OVER",
     badge: "MICRO-LOT #409",
-    price: 26,
-    priceFormatted: "€26.00",
+    price: 590,
+    priceFormatted: "EGP 590",
     description:
       "Hand-poured through custom Japanese ceramic V60 using mineralized spring water for crystalline floral clarity.",
     extendedStory:
@@ -215,11 +215,11 @@ export const MENU_ITEMS: MenuItem[] = [
     id: "amber-obsidian-cortado",
     name: "Obsidian Salt Cortado",
     category: "ESPRESSO ALCHEMY",
-    badge: "ATELIER CLASSIC",
-    price: 14,
-    priceFormatted: "€14.00",
+    badge: "NOIR CLASSIC",
+    price: 320,
+    priceFormatted: "EGP 320",
     description:
-      "Equal parts double-origin espresso and textured Jersey cream, crowned with Icelandic black lava sea salt.",
+      "Equal parts double-origin espresso and textured cream, crowned with Icelandic black lava sea salt.",
     extendedStory:
       "Served in thick-walled hand-thrown Kuro stoneware that retains thermal equilibrium from first sip to last drop.",
     image: "/images/hero-espresso.jpg",
@@ -236,25 +236,25 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "roasted-chestnut-millefeuille",
-    name: "Ardèche Chestnut Mille-Feuille",
+    name: "Smoked Chestnut Mille-Feuille",
     category: "PAIRING PASTRIES",
     badge: "SEASONAL EDITION",
-    price: 17,
-    priceFormatted: "€17.00",
+    price: 390,
+    priceFormatted: "EGP 390",
     description:
-      "Caramelized inverted puff pastry layered with smoked Ardèche chestnut mousseline and aged rum espresso glaze.",
+      "Caramelized inverted puff pastry layered with roasted chestnut mousseline and cold-brew espresso glaze.",
     extendedStory:
-      "Seventy-two layers of cultured Normandy butter laminated to glass-crisp perfection, pairing with dark filter infusions.",
+      "Seventy-two layers of cultured butter laminated to glass-crisp perfection, crafted for pairing with high-clarity filter infusions.",
     image: "/images/menu-tart.jpg",
-    origin: "Ardèche, France",
+    origin: "New Cairo Pastry Lab",
     roastProfile: "Caramelized Feuilletage",
     extractionMethod: "48h Lamination",
-    tastingNotes: ["Smoked Chestnut", "Dark Rum", "Burnt Sugar"],
+    tastingNotes: ["Smoked Chestnut", "Espresso Glaze", "Burnt Sugar"],
     metrics: {
       dose: "125g",
       yield: "1 Piece",
       temp: "16.0°C",
-      score: "Atelier Spec",
+      score: "Noir Spec",
     },
   },
   {
@@ -262,17 +262,17 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Zero-Proof Cascara Elixir",
     category: "RESERVE ELIXIRS",
     badge: "BOTANICAL INFUSION",
-    price: 19,
-    priceFormatted: "€19.00",
+    price: 440,
+    priceFormatted: "EGP 440",
     description:
-      "Sun-dried coffee cherry cascara steeped with roasted dandelion root, blood orange peel, and charred rosemary smoke.",
+      "Sun-dried coffee cherry cascara steeped with Egyptian hibiscus, blood orange peel, and charred rosemary smoke.",
     extendedStory:
-      "Served over a hand-carved crystal block inside a cedar-smoked cloche. Bright acidity with an aperitif bitter finish.",
+      "Served over a hand-carved crystal block inside a cedar-smoked cloche. Bright acidity with an aperitif botanical finish.",
     image: "/images/archive-botanical.jpg",
-    origin: "Tarrazú, Costa Rica",
+    origin: "Tarrazú & Aswan Botanicals",
     roastProfile: "Botanical Infusion",
     extractionMethod: "Sous-Vide 12h",
-    tastingNotes: ["Dried Cherry", "Blood Orange", "Charred Rosemary"],
+    tastingNotes: ["Dried Cherry", "Egyptian Hibiscus", "Charred Rosemary"],
     metrics: {
       dose: "22.0g",
       yield: "160ml",
@@ -296,7 +296,7 @@ export const SANCTUARY_PILLARS: SanctuaryPillar[] = [
     title: "Copper Extraction Bar",
     subtitle: "THERMAL PRECISION",
     description:
-      "A bespoke 7-meter hand-hammered copper bar calibrated for unhurried sensory immersion and dialogue.",
+      "A bespoke 7-meter hand-hammered copper bar in New Cairo calibrated for unhurried sensory immersion.",
     iconName: "Flame",
   },
   {
@@ -388,7 +388,7 @@ export const ARCHIVE_PLATES: ArchivePlate[] = [
     span: "large-wide",
     aspect: "16/10",
     lens: "50mm Summilux · f/1.4",
-    year: "Paris, Winter 2025",
+    year: "New Cairo, Winter 2025",
   },
   {
     id: "plate-02",
@@ -408,12 +408,12 @@ export const ARCHIVE_PLATES: ArchivePlate[] = [
     plateNumber: "PLATE N° 03",
     title: "Thermal Vapor Study",
     subtitle: "AROMATIC VOLATILES",
-    caption: "First morning pour catching low winter light across the dark oak tasting counter.",
+    caption: "First morning pour catching low golden light across the dark oak tasting counter.",
     image: "/images/archive-steam.jpg",
     span: "small",
     aspect: "4/3",
     lens: "35mm · f/2.0",
-    year: "Paris, 2026",
+    year: "New Cairo, 2026",
   },
   {
     id: "plate-04",
@@ -425,7 +425,7 @@ export const ARCHIVE_PLATES: ArchivePlate[] = [
     span: "small",
     aspect: "4/3",
     lens: "50mm · f/1.8",
-    year: "Paris, 2026",
+    year: "New Cairo, 2026",
   },
   {
     id: "plate-05",
@@ -438,22 +438,22 @@ export const ARCHIVE_PLATES: ArchivePlate[] = [
     span: "small",
     aspect: "4/3",
     lens: "85mm · f/2.0",
-    year: "Paris, 2026",
+    year: "New Cairo, 2026",
   },
 ];
 
 export const PRESS_QUOTES = [
   {
     publication: "Monocle",
-    quote: "“The most serene temple to extraction and architectural restraint in Europe.”",
+    quote: "“One of the most serene temples to extraction and architectural restraint in Cairo.”",
   },
   {
     publication: "Architectural Digest",
     quote: "“A masterclass in charred timber, hand-hammered copper, and chiaroscuro calm.”",
   },
   {
-    publication: "Vogue Paris",
-    quote: "“Where morning espresso becomes an unhurried, five-sense Parisian ritual.”",
+    publication: "Vogue Arabia",
+    quote: "“Where morning espresso becomes an unhurried, five-sense New Cairo ritual.”",
   },
   {
     publication: "Financial Times",
@@ -462,10 +462,10 @@ export const PRESS_QUOTES = [
 ];
 
 export const EXPERIENCE_OPTIONS = [
-  "The 5-Course Omakase Flight (€68 / guest)",
-  "Single-Origin Pour-Over Salon (€34 / guest)",
-  "Private Copper Bar Immersion (€95 / guest)",
-  "Evening Espresso & Patisserie Pairing (€48 / guest)",
+  "The 5-Course Omakase Flight (EGP 1,450 / guest)",
+  "Single-Origin Pour-Over Salon (EGP 720 / guest)",
+  "Private Copper Bar Immersion (EGP 1,950 / guest)",
+  "Evening Espresso & Patisserie Pairing (EGP 980 / guest)",
 ];
 
 export const TIME_SLOTS = [
@@ -473,5 +473,5 @@ export const TIME_SLOTS = [
   "12:30 PM — Midday Extraction",
   "03:30 PM — Afternoon Salon",
   "06:00 PM — Dusk Omakase",
-  "08:30 PM — Nocturne Reserve",
+  "09:00 PM — Nocturne Reserve",
 ];

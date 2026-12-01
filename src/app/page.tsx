@@ -76,7 +76,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#1a120d] text-[#f0dfd6]">
       <Navbar trayCount={trayCount} onOpenTray={() => setTrayOpen(true)} />
 
-      <main>
+      <main id="main-content">
         <HeroSection />
         <OriginPhilosophy />
         <InteractiveMenu

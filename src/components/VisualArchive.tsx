@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 import { ARCHIVE_PLATES, ArchivePlate } from "@/data/cafeData";
 import { animateClipReveal, prefersReducedMotion, registerGsapPlugins } from "@/lib/gsap";
+import ModalPortal from "@/components/ui/ModalPortal";
 
 export default function VisualArchive() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -85,6 +86,21 @@ export default function VisualArchive() {
     if (selectedIndex === null) return;
     setSelectedIndex((selectedIndex + 1) % ARCHIVE_PLATES.length);
   };
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") {
+        setSelectedIndex(
+          (selectedIndex - 1 + ARCHIVE_PLATES.length) % ARCHIVE_PLATES.length
+        );
+      } else if (event.key === "ArrowRight") {
+        setSelectedIndex((selectedIndex + 1) % ARCHIVE_PLATES.length);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedIndex]);
 
   return (
     <section
@@ -201,84 +217,94 @@ export default function VisualArchive() {
         </div>
       </div>
 
-      {/* Monograph Lightbox Modal */}
-      <AnimatePresence>
-        {selectedPlate && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#140d08]/94 backdrop-blur-xl flex items-center justify-center p-4 md:p-8"
-            onClick={() => setSelectedIndex(null)}
-          >
+      {/* Monograph Lightbox Modal (Portal + Privacy-Protected Artwork) */}
+      <ModalPortal
+        isOpen={Boolean(selectedPlate)}
+        onClose={() => setSelectedIndex(null)}
+        ariaLabel={selectedPlate ? `${selectedPlate.plateNumber} — ${selectedPlate.title}` : "Monograph Lightbox"}
+      >
+        <AnimatePresence>
+          {selectedPlate && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.3 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl bg-[#1a120d] border border-[#c59b63]/35 overflow-hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[99999] bg-[#140d08]/94 backdrop-blur-xl flex items-center justify-center p-4 md:p-8"
+              onClick={() => setSelectedIndex(null)}
             >
-              <div className="flex items-center justify-between px-6 py-4 border-b border-[#c59b63]/20">
-                <span className="label-caps text-[#ecbf84]">
-                  {selectedPlate.plateNumber} &bull; {selectedPlate.subtitle}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setSelectedIndex(null)}
-                  aria-label="Close monograph lightbox"
-                  className="p-1.5 text-[#d2c4b5] hover:text-[#f9f6f0] cursor-pointer"
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3 }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-4xl bg-[#1a120d] border border-[#c59b63]/35 overflow-hidden"
+              >
+                <div className="flex items-center justify-between px-6 py-4 border-b border-[#c59b63]/20">
+                  <span className="label-caps text-[#ecbf84]">
+                    {selectedPlate.plateNumber} &bull; {selectedPlate.subtitle}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedIndex(null)}
+                    aria-label="Close monograph lightbox"
+                    className="p-1.5 text-[#d2c4b5] hover:text-[#f9f6f0] cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div
+                  className="relative aspect-[16/10] bg-[#140d08] select-none"
+                  onContextMenu={(e) => e.preventDefault()}
                 >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
+                  <Image
+                    src={selectedPlate.image}
+                    alt={selectedPlate.title}
+                    fill
+                    draggable={false}
+                    sizes="(max-width: 1024px) 100vw, 900px"
+                    className="object-contain pointer-events-none select-none"
+                  />
+                </div>
 
-              <div className="relative aspect-[16/10] bg-[#140d08]">
-                <Image
-                  src={selectedPlate.image}
-                  alt={selectedPlate.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 900px"
-                  className="object-contain"
-                />
-              </div>
+                <div className="p-6 bg-[#231914] border-t border-[#c59b63]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-editorial text-2xl text-[#f9f6f0]">
+                      {selectedPlate.title}
+                    </h3>
+                    <p className="text-xs text-[#d2c4b5]/80 mt-1">
+                      {selectedPlate.caption}
+                    </p>
+                    <div className="text-[10px] tracking-[0.18em] uppercase text-[#c59b63] mt-2">
+                      {selectedPlate.lens} &bull; {selectedPlate.year}
+                    </div>
+                  </div>
 
-              <div className="p-6 bg-[#231914] border-t border-[#c59b63]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h3 className="font-editorial text-2xl text-[#f9f6f0]">
-                    {selectedPlate.title}
-                  </h3>
-                  <p className="text-xs text-[#d2c4b5]/80 mt-1">
-                    {selectedPlate.caption}
-                  </p>
-                  <div className="text-[10px] tracking-[0.18em] uppercase text-[#c59b63] mt-2">
-                    {selectedPlate.lens} &bull; {selectedPlate.year}
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={goPrev}
+                      aria-label="Previous plate"
+                      className="p-3 border border-[#c59b63]/35 hover:border-[#ecbf84] text-[#f9f6f0] cursor-pointer"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={goNext}
+                      aria-label="Next plate"
+                      className="p-3 border border-[#c59b63]/35 hover:border-[#ecbf84] text-[#f9f6f0] cursor-pointer"
+                    >
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={goPrev}
-                    aria-label="Previous plate"
-                    className="p-3 border border-[#c59b63]/35 hover:border-[#ecbf84] text-[#f9f6f0] cursor-pointer"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={goNext}
-                    aria-label="Next plate"
-                    className="p-3 border border-[#c59b63]/35 hover:border-[#ecbf84] text-[#f9f6f0] cursor-pointer"
-                  >
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </ModalPortal>
     </section>
   );
 }

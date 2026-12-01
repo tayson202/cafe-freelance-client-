@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ShoppingBag, ArrowUpRight, MapPin } from "lucide-react";
 import { NAV_ITEMS, TELEMETRY_ITEMS } from "@/data/cafeData";
 import { registerGsapPlugins } from "@/lib/gsap";
+import NoirLogo from "@/components/NoirLogo";
 
 interface NavbarProps {
   trayCount: number;
@@ -71,7 +72,7 @@ export default function Navbar({ trayCount, onOpenTray }: NavbarProps) {
           <div className="max-w-[1440px] mx-auto px-5 md:px-10 h-9 flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-[#d2c4b5]/80">
             <div className="flex items-center gap-2 shrink-0">
               <span className="inline-block w-1.5 h-1.5 bg-[#ecbf84] rounded-full animate-pulse" />
-              <span className="text-[#ecbf84] font-semibold">ATELIER LIVE</span>
+              <span className="text-[#ecbf84] font-semibold">NOIR NEW CAIRO</span>
             </div>
             <div className="overflow-hidden flex-1 mx-6 hidden sm:block">
               <div className="animate-atelier-marquee gap-10 whitespace-nowrap">
@@ -85,7 +86,7 @@ export default function Navbar({ trayCount, onOpenTray }: NavbarProps) {
             </div>
             <span className="hidden lg:inline-flex items-center gap-1.5 text-[#9b8f81] shrink-0">
               <MapPin className="w-3 h-3 text-[#c59b63]" />
-              SALON OPEN · 09:00 — 22:00
+              NEW CAIRO OPEN · 09:00 — 23:00
             </span>
           </div>
         </div>
@@ -99,13 +100,17 @@ export default function Navbar({ trayCount, onOpenTray }: NavbarProps) {
           <button
             type="button"
             onClick={() => scrollToSection("hero")}
-            className="text-left group cursor-pointer focus:outline-none"
+            aria-label="NOIR CAFÉ — Back to top"
+            className="text-left group cursor-pointer focus:outline-none flex items-center gap-3"
           >
-            <div className="font-editorial text-lg md:text-xl tracking-tight text-[#f9f6f0] group-hover:text-[#ecbf84] transition-colors">
-              Atelier <span className="italic text-[#ecbf84]">Noir &amp; Crème</span>
-            </div>
-            <div className="text-[9px] tracking-[0.24em] uppercase text-[#9b8f81] mt-0.5">
-              Roastery, Salon de Café &amp; Atelier
+            <NoirLogo size="sm" />
+            <div className="hidden xl:block border-l border-[#c59b63]/25 pl-3">
+              <div className="text-[9px] tracking-[0.22em] uppercase text-[#ecbf84]">
+                New Cairo Branch
+              </div>
+              <div className="text-[9px] tracking-[0.2em] uppercase text-[#9b8f81] mt-0.5">
+                5th Settlement · Waterway
+              </div>
             </div>
           </button>
 
@@ -189,7 +194,7 @@ export default function Navbar({ trayCount, onOpenTray }: NavbarProps) {
           >
             <div>
               <div className="label-caps text-[#c59b63] mb-6">
-                Atelier Navigation
+                NOIR CAFÉ Navigation
               </div>
               <ul className="divide-y divide-[#c59b63]/15 border-y border-[#c59b63]/15">
                 {NAV_ITEMS.map((item, idx) => (
@@ -221,9 +226,9 @@ export default function Navbar({ trayCount, onOpenTray }: NavbarProps) {
 
             <div className="space-y-4 pt-8">
               <div className="text-xs text-[#d2c4b5]/80 leading-relaxed">
-                842 Rue de l&apos;Élite, Cour des Miracles · 75001 Le Marais, Paris
+                Waterway Two, 5th Settlement &middot; New Cairo, Egypt
                 <br />
-                Open Daily · 09:00 — 22:00
+                Open Daily &middot; 09:00 — 23:00
               </div>
               <button
                 type="button"
